@@ -1,0 +1,325 @@
+/* From Uiverse.io by marcelodolza */ 
+#contact-form .contact-submit {
+  --primary: #8077c1;
+  --neutral-1: #f7f8f7;
+  --neutral-2: #e7e7e7;
+  --radius: 14px;
+
+  cursor: pointer;
+  border-radius: var(--radius);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  border: none;
+  box-shadow: 0 0.5px 0.5px 1px rgba(255, 255, 255, 0.2),
+    0 10px 20px rgba(0, 0, 0, 0.2), 0 4px 5px 0px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+  min-width: 200px;
+  padding: 20px;
+  height: 68px;
+  font-family:var(--font-sans);
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 600;
+}
+#contact-form .contact-submit:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 15px 30px rgba(0, 0, 0, 0.3), 0 10px 3px -3px rgba(0, 0, 0, 0.04);
+}
+#contact-form .contact-submit:active {
+  transform: scale(1);
+  box-shadow: 0 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 10px 3px -3px rgba(0, 0, 0, 0.2);
+}
+#contact-form .contact-submit:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  border: 2.5px solid transparent;
+  background: linear-gradient(var(--neutral-1), var(--neutral-2)) padding-box,
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45))
+      border-box;
+  z-index: 0;
+  transition: all 0.4s ease;
+}
+#contact-form .contact-submit:hover::after {
+  transform: scale(1.05, 1.1);
+  box-shadow: inset 0 -1px 3px 0 rgba(255, 255, 255, 1);
+}
+#contact-form .contact-submit::before {
+  content: "";
+  inset: 7px 6px 6px 6px;
+  position: absolute;
+  background: linear-gradient(to top, var(--neutral-1), var(--neutral-2));
+  border-radius: 30px;
+  filter: blur(0.5px);
+  z-index: 2;
+}
+.contact-submit__state .contact-submit__letters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contact-submit__state .contact-submit__icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  transform: scale(1.25);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contact-submit__state .contact-submit__icon svg {
+  overflow: visible;
+}
+
+/* Outline */
+.contact-submit__outline {
+  position: absolute;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  inset: -2px -3.5px;
+}
+.contact-submit__outline::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(
+    from 180deg,
+    transparent 60%,
+    white 80%,
+    transparent 100%
+  );
+  animation: contact-submit-spin 2s linear infinite;
+  animation-play-state: paused;
+}
+@keyframes contact-submit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+#contact-form .contact-submit:hover .contact-submit__outline {
+  opacity: 1;
+}
+#contact-form .contact-submit:hover .contact-submit__outline::before {
+  animation-play-state: running;
+}
+
+/* Letters */
+.contact-submit__state .contact-submit__letters span {
+  display: block;
+  opacity: 0;
+  animation: contact-submit-slideDown 0.8s ease forwards calc(var(--i) * 0.03s);
+}
+#contact-form .contact-submit:hover .contact-submit__letters span {
+  opacity: 1;
+  animation: contact-submit-wave 0.5s ease forwards calc(var(--i) * 0.02s);
+}
+#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__letters span {
+  opacity: 1;
+  animation: contact-submit-disapear 0.6s ease forwards calc(var(--i) * 0.03s);
+}
+@keyframes contact-submit-wave {
+  30% {
+    opacity: 1;
+    transform: translateY(4px) translateX(0) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px) translateX(0) rotate(0);
+    color: var(--primary);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0);
+  }
+}
+@keyframes contact-submit-slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) translateX(5px) rotate(-90deg);
+    color: var(--primary);
+    filter: blur(5px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(4px) translateX(0) rotate(0);
+    filter: blur(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px) translateX(0) rotate(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0);
+  }
+}
+@keyframes contact-submit-disapear {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(5px) translateY(20px);
+    color: var(--primary);
+    filter: blur(5px);
+  }
+}
+
+/* Plane */
+.contact-submit__state--default .contact-submit__icon svg {
+  animation: contact-submit-land 0.6s ease forwards;
+}
+#contact-form .contact-submit:hover .contact-submit__state--default .contact-submit__icon {
+  transform: rotate(45deg) scale(1.25);
+}
+#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__state--default svg {
+  animation: contact-submit-takeOff 0.8s linear forwards;
+}
+#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__state--default .contact-submit__icon {
+  transform: rotate(0) scale(1.25);
+}
+@keyframes contact-submit-takeOff {
+  0% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(70px) rotate(45deg) scale(2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(160px) rotate(45deg) scale(0);
+  }
+}
+@keyframes contact-submit-land {
+  0% {
+    transform: translateX(-60px) translateY(30px) rotate(-50deg) scale(2);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Contrail */
+.contact-submit__state--default .contact-submit__icon:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  width: 0;
+  left: -5px;
+  background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5));
+}
+#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__state--default .contact-submit__icon:before {
+  animation: contact-submit-contrail 0.8s linear forwards;
+}
+@keyframes contact-submit-contrail {
+  0% {
+    width: 0;
+    opacity: 1;
+  }
+  8% {
+    width: 15px;
+  }
+  60% {
+    opacity: 0.7;
+    width: 80px;
+  }
+  100% {
+    opacity: 0;
+    width: 160px;
+  }
+}
+
+/* States */
+.contact-submit__state {
+  padding-left: 29px;
+  z-index: 2;
+  display: flex;
+  position: relative;
+}
+
+.contact-submit__state--sent {
+  display: none;
+}
+.contact-submit__state--sent svg {
+  transform: scale(1.25);
+  margin-right: 8px;
+}
+#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__state--default {
+  position: absolute;
+}
+#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__state--sent {
+  display: flex;
+}
+#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__state--sent span {
+  opacity: 0;
+  animation: contact-submit-slideDown 0.8s ease forwards calc(var(--i) * 0.2s);
+}
+#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__state--sent .contact-submit__icon svg {
+  opacity: 0;
+  animation: contact-submit-appear 1.2s ease forwards 0.8s;
+}
+@keyframes contact-submit-appear {
+  0% {
+    opacity: 0;
+    transform: scale(4) rotate(-40deg);
+    color: var(--primary);
+    filter: blur(4px);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(0.6);
+    filter: blur(1px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Keep the example scoped to the contact form and tied to real submission state. */
+#contact-form .contact-submit{background:transparent;color:#202020;max-width:100%;font-family:var(--font-sans)}
+#contact-form .contact-submit:focus-visible{outline:2px solid #a99cdb;outline-offset:7px}
+#contact-form .contact-submit:disabled{cursor:progress}
+#contact-form .contact-submit{min-width:200px;white-space:nowrap}
+#contact-form .contact-submit .contact-submit__state--default .contact-submit__icon{width:18px}
+#contact-form .contact-submit .contact-submit__state--default .contact-submit__icon svg{width:18px;height:18px}
+#contact-form .contact-submit .contact-submit__check,#contact-form .contact-submit .contact-submit__spinner{display:none}
+#contact-form .contact-submit[data-submit-state="sent"] .contact-submit__check{display:block}
+#contact-form .contact-submit[data-submit-state="sending"] .contact-submit__state--sent .contact-submit__icon .contact-submit__spinner{display:block;opacity:1;animation:contact-submit-spin .8s linear infinite}
+/* The supplied ring preset: 90px effect size, 2px stroke and 0.3s expansion. */
+.cursor-click-ring{position:fixed;display:block;width:90px;height:90px;z-index:2147483647;pointer-events:none;overflow:visible;transform-origin:center;animation:cursor-ring-expand .3s cubic-bezier(.16,1,.3,1) forwards,cursor-ring-fade .3s linear forwards}
+.cursor-click-ring *{pointer-events:none}
+.cursor-click-ring circle{animation:cursor-ring-thin .3s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes cursor-ring-expand{from{transform:scale(.5)}to{transform:scale(2)}}
+@keyframes cursor-ring-thin{from{stroke-width:2}to{stroke-width:0}}
+@keyframes cursor-ring-fade{0%,80%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cursor-click-ring{display:none}#contact-form .contact-submit,#contact-form .contact-submit *,#contact-form .contact-submit::before,#contact-form .contact-submit::after{animation:none!important;transition:none!important}#contact-form .contact-submit .contact-submit__letters span{opacity:1;transform:none;filter:none}#contact-form .contact-submit:is([data-submit-state="sending"],[data-submit-state="sent"]) .contact-submit__state--default{display:none}#contact-form .contact-submit[data-submit-state="sent"] .contact-submit__check{opacity:1;filter:none;transform:none}}
+
+
+

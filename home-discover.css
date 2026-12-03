@@ -1,0 +1,211 @@
+/* Barlow Condensed is distributed under the SIL OFL in fonts/BarlowCondensed-OFL.txt. */
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/BarlowCondensed-Black.woff2') format('woff2');
+}
+
+.home-discover {
+  padding-top: clamp(12px, 3svh, 32px);
+  background: #181b20;
+}
+.discover-marquee {
+  overflow: hidden;
+  padding-block: clamp(8px, 3vh, 28px);
+  border-block: 1px solid #8077c1;
+  color: #c8bfff;
+  font-size: clamp(18px, 4.8vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.discover-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: discover-marquee 50s linear infinite;
+}
+.discover-track b { margin-inline: .45em; }
+.discover-marquee:hover .discover-track { animation-play-state: paused; }
+@keyframes discover-marquee { to { transform: translateX(-50%); } }
+
+.home-story {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #181b20;
+  padding-block: clamp(78px, 12vw, 184px) clamp(118px, 14vw, 210px);
+}
+.home-story-line {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.home-story-line path { stroke-width: clamp(8px, 1.15vw, 19px); }
+.home-story-content {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+}
+.home-story-gallery {
+  display: grid;
+  gap: clamp(48px, 6.5vw, 105px);
+}
+.home-story-cover {
+  display: block;
+  width: clamp(230px, 27vw, 432px);
+  aspect-ratio: 1;
+  margin-inline-start: 21%;
+  border: 2px solid #8077c1;
+  background: #111317;
+}
+.home-story-cover:nth-child(2) {
+  justify-self: end;
+  margin: clamp(-96px, -5.8vw, -42px) 6% 0 0;
+}
+.home-story-cover:nth-child(3) { margin-inline-start: 18%; }
+.home-story-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.home-story-cover:is(:hover, :focus-visible) { border-color: #c8bfff; }
+.home-story-cover:focus-visible {
+  outline: 2px solid #c8bfff;
+  outline-offset: 4px;
+}
+.home-story-services { margin-top: clamp(110px, 21vw, 335px); }
+.home-story-heading.identity-section {
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.home-story-heading > h2 {
+  width: fit-content;
+  margin-inline: auto;
+  background: linear-gradient(to bottom, #8077c1, #c8bfff);
+  background-clip: text;
+  color: #c8bfff;
+  -webkit-text-fill-color: transparent;
+  font-size: 120px;
+  text-wrap: balance;
+}
+@media (max-width: 800px) {
+  .home-story-heading > h2 {
+    font-size: min(80px, 15vw);
+    white-space: nowrap;
+  }
+}
+.home-story-service-list {
+  display: grid;
+  gap: clamp(112px, 11.5vw, 180px);
+  margin-top: clamp(95px, 12vw, 182px);
+  padding-inline: clamp(38px, 9vw, 145px);
+}
+.home-story-service {
+  width: min(57%, 760px);
+  justify-self: end;
+  color: #c8bfff;
+}
+.home-story-service:nth-child(even) { justify-self: start; }
+.home-story-service-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 30px);
+}
+.home-story-service:nth-child(even) .home-story-service-title { flex-direction: row-reverse; }
+.home-story-service-title h3 {
+  --font-sans: 'Barlow Condensed', Impact, Inter, sans-serif;
+  font-size: clamp(35px, 5.7vw, 96px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin: 0;
+}
+:lang(zh) .home-story-service-title h3 {
+  --font-sans: Inter, 'Microsoft YaHei', sans-serif;
+  font-size: clamp(32px, 4.7vw, 82px);
+  font-weight: 800;
+  line-height: 1.12;
+}
+.home-story-icon {
+  flex: 0 0 clamp(75px, 12.8vw, 198px);
+  aspect-ratio: 1;
+  background: linear-gradient(140deg, #9f8de2, #473869);
+  border: 2px solid #c8bfff;
+  border-radius: 28%;
+}
+.home-story-icon--1 { background-position: left top; transform: rotate(-9deg); }
+.home-story-icon--2 { background-position: right top; transform: rotate(8deg); }
+.home-story-icon--3 { background-position: left bottom; transform: rotate(-11deg); }
+.home-story-icon--4 { background-position: right bottom; transform: rotate(9deg); }
+.home-story-service p {
+  width: min(83%, 475px);
+  margin: clamp(30px, 4vw, 60px) 0 0 auto;
+  padding: clamp(13px, 1.5vw, 23px) clamp(19px, 2.1vw, 30px);
+  border: 1px solid #8077c1;
+  border-radius: clamp(17px, 2vw, 28px);
+  background: #242333;
+  color: #f0ecff;
+  font-size: clamp(15px, 1.6vw, 23px);
+  line-height: 1.5;
+  transform: rotate(-3deg);
+}
+.home-story-service:nth-child(even) p { margin-inline: 11% 0; transform: rotate(3deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-story.is-drawing [data-story-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+    transition: opacity .42s ease, transform .55s ease;
+  }
+  .home-story.is-drawing [data-story-reveal]:is(.is-revealed, :focus-within) {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-story .home-story-cover[data-story-reveal] {
+    transition: opacity .42s ease, transform .55s ease, scale .25s ease;
+  }
+  .home-story-cover:hover { scale: 1.045; }
+}
+@media (max-width: 760px) {
+  .home-story { padding-block: clamp(60px, 14vw, 105px) 114px; }
+  .home-story-cover { width: min(63%, 285px); margin-inline-start: 10%; }
+  .home-story-cover:nth-child(2) { margin: 0 8% 0 0; }
+  .home-story-cover:nth-child(3) { margin-inline-start: 8%; }
+  .home-story-services { margin-top: clamp(105px, 21vw, 155px); }
+  .home-story-service-list { margin-top: 84px; gap: 108px; padding-inline: 7%; }
+  .home-story-service { width: min(100%, 455px); }
+  .home-story-service-title h3 { font-size: clamp(28px, 7.9vw, 58px); }
+  .home-story-service:nth-child(3) .home-story-service-title h3 { font-size: clamp(26px, 7.2vw, 56px); }
+  .home-story-service p { width: min(91%, 385px); margin-top: 25px; }
+  .home-story-service:nth-child(even) p { margin-inline: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discover-track { animation: none; }
+  .discover-track span { white-space: normal; }
+  .discover-track { width: auto; text-align: center; }
+  .discover-track span[aria-hidden] { display: none; }
+}
+
+.cover-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 18px;
+  color: white;
+  background: linear-gradient(145deg, var(--cover-color, #504d80), #1e2027);
+  font-size: clamp(16px, 3vw, 32px);
+  font-weight: 700;
+  text-align: center;
+}

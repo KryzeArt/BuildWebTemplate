@@ -1,0 +1,4 @@
+/* Inter 4.1, by The Inter Project Authors. SIL OFL 1.1: fonts/OFL.txt. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/InterVariable.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('fonts/InterVariable-Italic.woff2') format('woff2')}
+:root{--font-sans:'Inter','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-optical-sizing:auto;font-feature-settings:'liga' 1,'calt' 1}
