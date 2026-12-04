@@ -10,6 +10,13 @@ A bilingual portfolio built with HTML, CSS and vanilla JavaScript. It includes a
 
 Page links use hashes such as `#/artwork` and `#/contact` so they work under a GitHub Pages repository path and can be opened directly.
 
+## Deploy to Cloudflare Workers
+
+1. Upload the contents of this template to your GitHub repository root. Keep `index.html` and `wrangler.jsonc` at the same level, preserve the `fonts/` folder, and include the dotfiles `.assetsignore` and `.nojekyll`.
+2. In Cloudflare **Workers & Pages**, create a **Worker** from your GitHub repository. Use `buildweb` for the Worker name or set `name` in `wrangler.jsonc` to match your chosen Worker name.
+3. Set the production branch to `main` (or your default branch), keep **Root directory** at `/`, leave **Build command** empty, and use `npx wrangler deploy` for **Deploy command**. The included Wrangler configuration publishes the static assets from the repository root.
+4. Deploy and open the Worker URL. Future commits to the connected production branch trigger another deployment.
+
 ## Make it yours
 
 - Edit `config.js` to set your brand, bilingual text, services, contact options and footer links. Each social link takes a `label` and a `url`.
